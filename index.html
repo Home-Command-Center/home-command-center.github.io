@@ -56,7 +56,7 @@
             <a class="button quiet" href="#install">Install it</a>
           </div>
           <p class="small">
-            The demo needs no account. Sign in as jane@example.test with any password.
+            The demo opens straight away with a made-up family. No account needed.
             This is an early version, with no stable release yet.
           </p>
         </div>
@@ -64,14 +64,17 @@
 
       <div class="wrap">
         <div class="screen">
-          <img
-            id="board"
-            src="images/board-earthy.webp"
-            width="1920"
-            height="1200"
-            fetchpriority="high"
-            alt="The Family Board on a wall screen: today’s plan, the week’s events, groceries, chores and dinners for a sample family"
-          />
+          <!-- Phones show only the left part of the picture, so it stays readable. -->
+          <div class="crop">
+            <img
+              id="board"
+              src="images/board-earthy.webp"
+              width="1920"
+              height="1200"
+              fetchpriority="high"
+              alt="The Family Board on a wall screen: today’s plan, the week’s events, groceries, chores and dinners for a sample family"
+            />
+          </div>
         </div>
 
         <fieldset class="looks" id="looks" hidden>
@@ -97,17 +100,15 @@
             <h3>The kitchen wall</h3>
             <p>
               The Family Board, shown above, turns an old tablet or a touchscreen into a
-              shared screen. Anyone can tick off the groceries. To see your own notes and
-              lists, tap your face and enter your PIN. It locks itself again after a few
-              minutes.
+              shared screen. Tap your face and enter your PIN to see your own lists. It
+              locks itself again after a few minutes.
             </p>
           </div>
           <div>
             <h3>The hallway</h3>
             <p>
-              The Calendar Display shows the day hour by hour, with a line for now and a
-              list of what is still to come. There is nothing to edit, so nobody can
-              change it by accident.
+              The Calendar Display shows the day hour by hour and what is still to come.
+              There is nothing to edit, so nobody can change it by accident.
             </p>
           </div>
           <img src="images/calendar.webp" width="1920" height="1200" loading="lazy" alt="The Calendar Display: an hour-by-hour day view beside a list of what is still to come" />
@@ -119,9 +120,8 @@
           <div>
             <h3>Phones and computers</h3>
             <p>
-              The Family Hub is the full app. Each person sees what is theirs, picks their
-              own look and arranges their own overview. Add it to a phone’s home screen
-              and shared plans can stay available offline.
+              The Family Hub is the full app, where each person sees what is theirs. Add it
+              to a phone’s home screen and shared plans can stay available offline.
             </p>
           </div>
         </div>
@@ -133,7 +133,7 @@
           <dl class="features">
             <div class="f-calendar">
               <dt><span aria-hidden="true">📅</span> Calendar</dt>
-              <dd>Plan events by day, week or month and choose who they are for. Each person can link their own calendar and decide how much the family sees.</dd>
+              <dd>Plan events by day, week or month and choose who they are for. Each person can link an outside calendar and decide how much the family sees. <strong>Linking is built, but not yet tried with real calendar accounts.</strong></dd>
             </div>
             <div class="f-chores">
               <dt><span aria-hidden="true">🧹</span> Routines and chores</dt>
@@ -153,6 +153,10 @@
             children.
             <a href="https://github.com/Home-Command-Center/Home-Command-Center/blob/main/docs/FEATURES.md">Read the full feature list</a>
           </p>
+          <div class="actions">
+            <a class="button" href="https://home-command-center.github.io/Home-Command-Center/">Try the demo</a>
+            <a class="button quiet" href="#install">Install it</a>
+          </div>
         </div>
       </section>
 
@@ -168,7 +172,7 @@
           <h3>What it protects</h3>
           <ul>
             <li>Each person gets a private space, encrypted in the browser before it is saved. Admins can’t open it.</li>
-            <li>Private notes are hidden from everyone else in the app, admins included.</li>
+            <li>The app hides your private notes from everyone else, admins included.</li>
             <li>The wall screen only shows what the household shares.</li>
           </ul>
         </div>
@@ -176,6 +180,7 @@
           <h3>What it can’t do</h3>
           <ul>
             <li>Lose both the private space password and its recovery key, and its contents are gone for good.</li>
+            <li>An admin could make a reset link, sign in as you and read your private notes, but not your private space. The app tells you who made the link.</li>
             <li>Ordinary private notes are not encrypted in the database. Use the private space for anything sensitive.</li>
             <li>Whoever runs the server could change the app’s code to capture a password. No independent security review has been done yet.</li>
           </ul>
@@ -188,9 +193,8 @@
             <h2>Install it at home</h2>
             <p>You need Git, and Docker with Compose, on a computer or home server that stays on.</p>
             <p class="notice">
-              <strong>This is an early version.</strong> Most features are built, but there is
-              no stable release yet, and checks on real phones, wall screens and outside
-              calendar accounts are still open.
+              <strong>This is an early version.</strong> There is no stable release yet, and
+              checks on real phones and wall screens are still open.
               <a href="https://github.com/Home-Command-Center/Home-Command-Center/blob/main/docs/ROADMAP.md">See the roadmap</a>
             </p>
           </div>
@@ -208,8 +212,9 @@ docker compose up --build -d</code></pre>
             <li>
               <h3>Set up your household</h3>
               <p>
-                Open <code>http://localhost:8080</code>, paste the token and create your
-                account. A setup guide helps with the rest.
+                On the server itself, open <code>http://localhost:8080</code>. From another
+                device at home, use the server’s address instead, such as
+                <code>http://192.168.1.20:8080</code>. Paste the token and create your account.
               </p>
             </li>
             <li>
