@@ -82,7 +82,8 @@ a { color: var(--link); text-underline-offset: 0.2em; }
 
 /* A tablet hung on the wall */
 .screen { padding: clamp(7px, 1.3vw, 16px); border-radius: clamp(14px, 2.2vw, 28px); background: #1d1e21; box-shadow: 0 2px 2px rgb(0 0 0 / 0.35), 0 28px 40px -14px rgb(0 0 0 / 0.5); }
-.screen img { width: 100%; border-radius: clamp(6px, 1vw, 12px); }
+.crop { overflow: hidden; border-radius: clamp(6px, 1vw, 12px); }
+.crop img { width: 100%; }
 
 .looks { margin: 2.5rem 0 0; padding: 0; border: 0; }
 .looks legend { padding: 0; margin-bottom: 1rem; }
@@ -109,6 +110,9 @@ a { color: var(--link); text-underline-offset: 0.2em; }
 .f-rewards { --mark: var(--rewards); }
 .f-meals { --mark: var(--meals); }
 .features dt { font: 650 1.4rem/1.2 var(--display); }
+.tint .button { border-color: var(--link); background: var(--link); color: var(--bg); }
+.tint .button.quiet { background: transparent; color: var(--link); }
+#features .actions { margin-top: 2rem; }
 .features dd { margin: 0.6rem 0 0; max-width: 48ch; }
 
 /* Privacy */
@@ -139,6 +143,22 @@ footer ul { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 0; paddi
   .view > img { grid-column: 1; grid-row: auto; }
   .devices { grid-template-columns: 1.6fr 1fr; gap: 1.25rem; margin-top: 3.5rem; }
   .devices > div { grid-column: 1 / -1; grid-row: 1; }
+}
+/* Phones: the header and Today column of the board (566 of 1920 px wide, 718 of 1200 high) */
+@media (max-width: 560px) {
+  .block { padding-block: 3rem; }
+  .crop { aspect-ratio: 566 / 718; }
+  .crop img { width: calc(100% * 1920 / 566); max-width: none; }
+  .view, .features { gap: 1.75rem; margin-top: 2rem; }
+  .features { margin-bottom: 2rem; }
+  .devices { margin-top: 2.5rem; }
+  .privacy, .install { gap: 2rem; }
+  /* One row to swipe through, with room for the focus outline */
+  .looks { min-width: 0; }
+  .chips { flex-wrap: nowrap; overflow-x: auto; padding: 6px; margin: -6px; }
+  .chips label { flex: none; }
+  /* Too small to read on a phone; the text beside it says what it shows */
+  .view > img { display: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .wall, body, .tint { transition: background-color 0.45s ease; }
