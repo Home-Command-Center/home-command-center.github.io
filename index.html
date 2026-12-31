@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Home Command Center: a private family dashboard you host yourself</title>
+    <meta
+      name="description"
+      content="A self-hosted family dashboard: shared calendar, chores, routines, meals and lists on a kitchen screen and every phone. Try the demo in your browser."
+    />
+    <link rel="canonical" href="https://home-command-center.github.io/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://home-command-center.github.io/" />
+    <meta property="og:title" content="Home Command Center" />
+    <meta
+      property="og:description"
+      content="A private family dashboard you host yourself, for the kitchen wall and everyone's phone."
+    />
+    <meta
+      property="og:image"
+      content="https://home-command-center.github.io/images/social-preview.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="icon.svg" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="site.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <div class="wall">
+      <header class="top wrap">
+        <a class="brand" href="./">
+          <img src="icon.svg" width="40" height="40" alt="" />
+          Home Command Center
+        </a>
+        <nav aria-label="Main">
+          <a href="#screens">Screens</a>
+          <a href="#features">Features</a>
+          <a href="#privacy">Privacy</a>
+          <a href="https://github.com/Home-Command-Center/Home-Command-Center">GitHub</a>
+        </nav>
+      </header>
+
+      <section class="hero wrap">
+        <h1>A private family dashboard you host yourself</h1>
+        <div class="hero-side">
+          <p>
+            One place for the calendar, chores, routines, meals and lists. It hangs on
+            the kitchen wall, works on everyone’s phone, and runs on your own computer.
+          </p>
+          <div class="actions">
+            <a class="button" href="https://home-command-center.github.io/Home-Command-Center/">Try the demo</a>
+            <a class="button quiet" href="#install">Install it</a>
+          </div>
+          <p class="small">
+            The demo needs no account. Sign in as jane@example.test with any password.
+            This is an early version, with no stable release yet.
+          </p>
+        </div>
+      </section>
+
+      <div class="wrap">
+        <div class="screen">
+          <img
+            id="board"
+            src="images/board-earthy.webp"
+            width="1920"
+            height="1200"
+            fetchpriority="high"
+            alt="The Family Board on a wall screen: today’s plan, the week’s events, groceries, chores and dinners for a sample family"
+          />
+        </div>
+
+        <fieldset class="looks" id="looks" hidden>
+          <legend>Six looks are built in. Pick one to repaint this page.</legend>
+          <div class="chips">
+            <label data-chip="earthy"><input type="radio" name="look" value="earthy" checked /><span>Earthy &amp; warm</span></label>
+            <label data-chip="sunset-coral"><input type="radio" name="look" value="sunset-coral" /><span>Sunset Coral</span></label>
+            <label data-chip="energetic"><input type="radio" name="look" value="energetic" /><span>Energetic, modern &amp; vibrant</span></label>
+            <label data-chip="futuristic"><input type="radio" name="look" value="futuristic" /><span>Dark, bold &amp; futuristic</span></label>
+            <label data-chip="industrial"><input type="radio" name="look" value="industrial" /><span>Industrial &amp; bold</span></label>
+            <label data-chip="electric"><input type="radio" name="look" value="electric" /><span>Electric &amp; dramatic</span></label>
+          </div>
+        </fieldset>
+      </div>
+    </div>
+
+    <main id="main">
+      <section class="wrap block" id="screens">
+        <h2>One home, three ways to see it</h2>
+
+        <div class="view">
+          <div>
+            <h3>The kitchen wall</h3>
+            <p>
+              The Family Board, shown above, turns an old tablet or a touchscreen into a
+              shared screen. Anyone can tick off the groceries. To see your own notes and
+              lists, tap your face and enter your PIN. It locks itself again after a few
+              minutes.
+            </p>
+          </div>
+          <div>
+            <h3>The hallway</h3>
+            <p>
+              The Calendar Display shows the day hour by hour, with a line for now and a
+              list of what is still to come. There is nothing to edit, so nobody can
+              change it by accident.
+            </p>
+          </div>
+          <img src="images/calendar.webp" width="1920" height="1200" loading="lazy" alt="The Calendar Display: an hour-by-hour day view beside a list of what is still to come" />
+        </div>
+
+        <div class="devices">
+          <img class="desk" src="images/hub.webp" width="1920" height="1200" loading="lazy" alt="The Family Hub on a computer, showing today’s plan, chores, tonight’s dinner and stars" />
+          <img class="phone" src="images/phone.webp" width="780" height="1560" loading="lazy" alt="The Family Hub on a phone, showing today’s plan" />
+          <div>
+            <h3>Phones and computers</h3>
+            <p>
+              The Family Hub is the full app. Each person sees what is theirs, picks their
+              own look and arranges their own overview. Add it to a phone’s home screen
+              and shared plans can stay available offline.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="tint" id="features">
+        <div class="wrap block">
+          <h2>The everyday things, in one place</h2>
+          <dl class="features">
+            <div class="f-calendar">
+              <dt><span aria-hidden="true">📅</span> Calendar</dt>
+              <dd>Plan events by day, week or month and choose who they are for. Each person can link their own calendar and decide how much the family sees.</dd>
+            </div>
+            <div class="f-chores">
+              <dt><span aria-hidden="true">🧹</span> Routines and chores</dt>
+              <dd>Break the morning into steps. Set chores that come back every day or week, each with a person’s face on it.</dd>
+            </div>
+            <div class="f-rewards">
+              <dt><span aria-hidden="true">⭐</span> Stars and rewards</dt>
+              <dd>Finishing a chore earns stars. Adults decide what stars can buy, such as choosing the film on movie night.</dd>
+            </div>
+            <div class="f-meals">
+              <dt><span aria-hidden="true">🍲</span> Meals and lists</dt>
+              <dd>Everyone can see what’s for dinner. Anyone can tick off the shopping, including the children.</dd>
+            </div>
+          </dl>
+          <p class="more">
+            There are also habits, notes, package tracking and a picture view for younger
+            children.
+            <a href="https://github.com/Home-Command-Center/Home-Command-Center/blob/main/docs/FEATURES.md">Read the full feature list</a>
+          </p>
+        </div>
+      </section>
+
+      <section class="wrap block privacy" id="privacy">
+        <div>
+          <h2>Private, and honest about the limits</h2>
+          <p>
+            Your family’s data stays in a database on your own server. The app has no adverts
+            and no tracking.
+          </p>
+        </div>
+        <div>
+          <h3>What it protects</h3>
+          <ul>
+            <li>Each person gets a private space, encrypted in the browser before it is saved. Admins can’t open it.</li>
+            <li>Private notes are hidden from everyone else in the app, admins included.</li>
+            <li>The wall screen only shows what the household shares.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>What it can’t do</h3>
+          <ul>
+            <li>Lose both the private space password and its recovery key, and its contents are gone for good.</li>
+            <li>Ordinary private notes are not encrypted in the database. Use the private space for anything sensitive.</li>
+            <li>Whoever runs the server could change the app’s code to capture a password. No independent security review has been done yet.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="tint" id="install">
+        <div class="wrap block install">
+          <div>
+            <h2>Install it at home</h2>
+            <p>You need Git, and Docker with Compose, on a computer or home server that stays on.</p>
+            <p class="notice">
+              <strong>This is an early version.</strong> Most features are built, but there is
+              no stable release yet, and checks on real phones, wall screens and outside
+              calendar accounts are still open.
+              <a href="https://github.com/Home-Command-Center/Home-Command-Center/blob/main/docs/ROADMAP.md">See the roadmap</a>
+            </p>
+          </div>
+          <ol>
+            <li>
+              <h3>Get the code and start it</h3>
+              <pre tabindex="0" aria-label="Commands to install and start"><code>git clone https://github.com/Home-Command-Center/Home-Command-Center.git
+cd Home-Command-Center
+docker compose up --build -d</code></pre>
+            </li>
+            <li>
+              <h3>Copy the setup token</h3>
+              <pre tabindex="0" aria-label="Command to show the setup token"><code>docker compose logs app</code></pre>
+            </li>
+            <li>
+              <h3>Set up your household</h3>
+              <p>
+                Open <code>http://localhost:8080</code>, paste the token and create your
+                account. A setup guide helps with the rest.
+              </p>
+            </li>
+            <li>
+              <h3>Add HTTPS for phones</h3>
+              <p>
+                Installing the app on a phone, the private space and notifications all need
+                a secure address.
+                <a href="https://github.com/Home-Command-Center/Home-Command-Center/blob/main/docs/HTTPS.md">Follow the HTTPS guide</a>
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap">
+      <p>
+        Home Command Center is open source under the
+        <a href="https://github.com/Home-Command-Center/Home-Command-Center/blob/main/LICENSE">AGPL-3.0 licence</a>.
+        The family in these pictures is made up.
+      </p>
+      <ul>
+        <li><a href="https://home-command-center.github.io/Home-Command-Center/">Demo</a></li>
+        <li><a href="https://github.com/Home-Command-Center/Home-Command-Center">Source code</a></li>
+        <li><a href="https://github.com/Home-Command-Center/Home-Command-Center/blob/main/docs/ROADMAP.md">Roadmap</a></li>
+        <li><a href="https://github.com/Home-Command-Center/Home-Command-Center/issues">Report a problem</a></li>
+      </ul>
+    </footer>
+  </body>
+</html>
